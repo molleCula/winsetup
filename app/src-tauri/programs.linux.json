@@ -2,7 +2,8 @@
   { "name": "VPN-клиенты", "items": [
     { "name": "Prizrak Box", "source": "github", "ids": ["legiz-ru/Prizrak-Box"], "asset": "linux-amd64.deb,linux-amd64.rpm", "site": "https://github.com/legiz-ru/Prizrak-Box/releases/latest" },
     { "name": "Clash Verge Rev", "source": "github", "ids": ["clash-verge-rev/clash-verge-rev"], "asset": "_amd64.deb,.x86_64.rpm", "site": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" },
-    { "name": "FlClash X", "source": "github", "ids": ["flclashx/FlClashX"], "asset": "linux-amd64.deb,linux-amd64.rpm,linux-amd64.AppImage", "site": "https://github.com/flclashx/FlClashX/releases/latest" }
+    { "name": "FlClash X", "source": "github", "ids": ["flclashx/FlClashX"], "asset": "linux-amd64.deb,linux-amd64.rpm,linux-amd64.AppImage", "site": "https://github.com/flclashx/FlClashX/releases/latest" },
+    { "name": "WireGuard", "source": "command", "ids": [], "command": "sudo apt install -y wireguard", "note": "Ubuntu, Debian, Mint. Fedora: sudo dnf install wireguard-tools. Arch: sudo pacman -S wireguard-tools." }
   ]},
   { "name": "Браузеры", "items": [
     { "name": "Google Chrome", "source": "flatpak", "ids": ["com.google.Chrome"], "site": "https://www.google.com/chrome/" },

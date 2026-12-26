@@ -88,7 +88,7 @@ fn valid_id(source: &str, id: &str) -> bool {
     match source {
         "region" => id.parse::<u32>().is_ok(),
         "github" => matches!(id.split_once('/'), Some((o, r)) if plain(o) && plain(r)),
-        "winget" | "store" | "uninstall" | "remove" | "flatpak" | "flatpak-remove" => plain(id),
+        "winget" | "store" | "uninstall" | "onedrive" | "remove" | "flatpak" | "flatpak-remove" => plain(id),
         _ => false,
     }
 }
@@ -396,6 +396,16 @@ fn run(app: &AppHandle, program: &str, args: &[&str]) -> Result<i32, String> {
     Ok(status.code().unwrap_or(-1))
 }
 
+/// Скрипт onedrive.ps1 с заранее заданными переменными (значения в одинарных кавычках).
+#[cfg(windows)]
+fn onedrive_script(variables: &[(&str, &str)]) -> String {
+    let set: String = variables
+        .iter()
+        .map(|(name, value)| format!("${name} = '{}'\n", value.replace('\'', "''")))
+        .collect();
+    set + include_str!("../onedrive.ps1")
+}
+
 #[cfg(windows)]
 fn powershell(app: &AppHandle, script: &str) -> Result<i32, String> {
     run(app, "powershell", &["-NoProfile", "-NonInteractive", "-Command", script])
@@ -609,6 +619,17 @@ fn perform(app: &AppHandle, item: &Item, id: &str) -> Result<String, String> {
                 _ => fail(code),
             }
         }
+        // Свой скрипт: переносит файлы, чтобы после удаления не остался пустой рабочий стол.
+        "onedrive" => {
+            let folder = data_file("")?;
+            let folder = folder.to_string_lossy();
+            let set = [("appFolder", folder.trim_end_matches('\\'))];
+            match powershell(app, &onedrive_script(&set))? {
+                0 => Ok("удалено, файлы перенесены".into()),
+                2 => Err("в OneDrive есть файлы только в облаке, ничего не изменено".into()),
+                code => Err(format!("не всё получилось, код {code}, подробности выше")),
+            }
+        }
         // id проверен valid_id, поэтому кавычки и спецсимволы в скрипт не попадут.
         "remove" => match powershell(app, &format!(
             "$ErrorActionPreference='Stop'; try {{ Get-AppxPackage -Name '{id}' | Remove-AppxPackage }} catch {{ exit 1 }}"
@@ -699,6 +720,34 @@ mod tests {
         let found = parse_search(text);
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].id, "7zip.7zip");
+    }
+
+    /// Запускает скрипт так же, как приложение, но на поддельном профиле и без удаления OneDrive.
+    #[cfg(windows)]
+    #[test]
+    fn onedrive_files_are_moved() {
+        let profile = std::env::temp_dir().join(format!("winsetup-od-{}", std::process::id()));
+        let one = profile.join("OneDrive");
+        std::fs::create_dir_all(one.join("Рабочий стол")).unwrap();
+        std::fs::write(one.join("Рабочий стол").join("a.txt"), "a").unwrap();
+        std::fs::write(one.join("b.txt"), "b").unwrap();
+        let key = "HKCU:\\Software\\winsetup-test-missing";
+        let script = onedrive_script(&[
+            ("targetProfile", profile.to_str().unwrap()),
+            ("targetOneDrivePaths", one.to_str().unwrap()),
+            ("userShellFolders", key),
+            ("shellFolders", key),
+            ("skipUninstall", "yes"),
+        ]);
+        let status = hidden("powershell")
+            .args(["-NoProfile", "-NonInteractive", "-Command", &script])
+            .status()
+            .unwrap();
+        assert!(status.success());
+        assert!(profile.join("Desktop").join("a.txt").exists());
+        assert!(profile.join("Desktop").join("OneDrive files").join("b.txt").exists());
+        assert!(!one.exists());
+        std::fs::remove_dir_all(profile).unwrap();
     }
 
     #[test]

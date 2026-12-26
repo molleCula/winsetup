@@ -1,7 +1,7 @@
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
-const BADGES = { flatpak: "Flatpak", "flatpak-remove": "Удаление", winget: "WinGet", store: "Store", github: "GitHub", manual: "Вручную", uninstall: "Удаление", remove: "Удаление", region: "Настройка" };
+const BADGES = { flatpak: "Flatpak", "flatpak-remove": "Удаление", winget: "WinGet", store: "Store", github: "GitHub", manual: "Вручную", uninstall: "Удаление", onedrive: "Удаление", remove: "Удаление", region: "Настройка" };
 const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
 const DONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
 

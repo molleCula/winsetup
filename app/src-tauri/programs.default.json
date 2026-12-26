@@ -19,7 +19,7 @@
     { "name": "Центр отзывов", "source": "remove", "ids": ["Microsoft.WindowsFeedbackHub"] },
     { "name": "Погода", "source": "remove", "ids": ["Microsoft.BingWeather"] },
     { "name": "Карты", "source": "remove", "ids": ["Microsoft.WindowsMaps"] },
-    { "name": "OneDrive", "source": "uninstall", "ids": ["Microsoft.OneDrive"] }
+    { "name": "OneDrive", "source": "onedrive", "ids": ["Microsoft.OneDrive"], "note": "Сначала удаляет OneDrive, потом возвращает рабочий стол, документы и изображения на обычные места вместе с файлами. Файлы «только в облаке» сначала скачайте." }
   ]},
   { "name": "VPN-клиенты", "items": [
     { "name": "Prizrak Box", "source": "github", "ids": ["legiz-ru/Prizrak-Box"], "asset": "windows-amd64.msi", "site": "https://github.com/legiz-ru/Prizrak-Box/releases/latest" },
