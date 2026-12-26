@@ -1,7 +1,7 @@
 const { invoke } = window.__TAURI__.core;
 const { listen } = window.__TAURI__.event;
 const $ = (id) => document.getElementById(id);
-const BADGES = { winget: "WinGet", store: "Store", github: "GitHub", manual: "Вручную", uninstall: "Удаление", remove: "Удаление", region: "Настройка" };
+const BADGES = { flatpak: "Flatpak", "flatpak-remove": "Удаление", winget: "WinGet", store: "Store", github: "GitHub", manual: "Вручную", uninstall: "Удаление", remove: "Удаление", region: "Настройка" };
 const COPY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg>';
 const DONE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>';
 
@@ -9,6 +9,7 @@ let sections = [];
 let current = 0;
 let settings = {};
 let running = false;
+let packageSource = "winget";
 const selected = new Set();
 
 // Весь текст вставляется через textContent, а не как HTML.
@@ -105,6 +106,24 @@ function commandCard(item) {
     el("small", { textContent: item.note || "" }));
 }
 
+// Значки общие с Windows: ID и ссылки Linux ведут на тот же значок.
+const ICON_ALIASES = {
+  "org.telegram.desktop": "Telegram.TelegramDesktop", "com.rtosta.zapzap": "9NKSQGP7F2NH", "com.discordapp.Discord": "Discord.Discord",
+  "com.spotify.Client": "Spotify.Spotify", "org.videolan.VLC": "VideoLAN.VLC", "com.anydesk.Anydesk": "AnyDesk.AnyDesk",
+  "com.termius.Termius": "Termius.Termius", "org.deluge_torrent.deluge": "DelugeTeam.Deluge", "com.valvesoftware.Steam": "Valve.Steam",
+  "com.google.Chrome": "Google.Chrome", "ru.yandex.Browser": "Yandex.Browser", "org.mozilla.firefox": "Mozilla.Firefox",
+  "flclashx/FlClashX": "pluralplay/FlClashX", "clash-verge-rev/clash-verge-rev": "ClashVergeRev.ClashVergeRev",
+  "https://adguard.com/adguard-linux/overview.html": "AdGuard.AdGuard",
+  "https://learn.chatgpt.com/docs/linux/linux-app": "OpenAI.ChatGPT", "https://code.claude.com/docs/en/desktop-linux": "Anthropic.Claude",
+  "https://cursor.com/downloads": "Anysphere.Cursor", "https://antigravity.google/download": "Google.Antigravity",
+  "https://www.trae.ai/download": "ByteDance.Trae", "https://gemini.google.com/": "Google.GeminiDesktop",
+  "https://www.perplexity.ai/": "9P9XG917PWCJ", "https://chat.qwen.ai/": "Alibaba.Qwen", "https://www.kimi.com/": "MoonshotAI.Kimi",
+};
+function iconKey(item) {
+  const keys = [item.ids?.[0], item.site].map((k) => ICON_ALIASES[k] || k);
+  return keys.find((k) => window.ICONS[k]) || keys[0];
+}
+
 function card(item) {
   if (item.source === "command") return commandCard(item);
   const box = el("input", { type: "checkbox", checked: selected.has(item) });
@@ -121,14 +140,15 @@ function card(item) {
   if (item.site) {
     links.append(el("button", { className: "link", textContent: "Перейти на сайт ↗", onclick: () => invoke("open_site", { url: item.site }).catch(fail) }));
   }
-  else if (item.source === "winget" || item.source === "store") {
+  else if (["winget", "store", "flatpak"].includes(item.source)) {
     const url = `https://duckduckgo.com/?q=${encodeURIComponent(item.name + " официальный сайт скачать")}`;
     links.append(el("button", { className: "link", textContent: "Найти сайт ↗", onclick: () => invoke("open_site", { url }).catch(fail) }));
   }
   links.append(trashButton(item));
-  const icon = item.source === "region" ? GLOBE : window.ICONS[item.ids?.[0]] || window.ICONS[item.site];
+  const key = iconKey(item);
+  const icon = item.source === "region" ? GLOBE : window.ICONS[key];
   const avatar = el("span", { className: "avatar", textContent: icon ? "" : [...item.name][0] || "?" });
-  const black = window.MONO_ICONS.includes(item.ids?.[0]);
+  const black = window.MONO_ICONS.includes(key);
   if (icon) avatar.append(el("img", { src: icon, alt: "", className: black ? "black" : "" }));
   node.append(el("label", {}, avatar, el("span", { textContent: item.name }), box), el("small", { textContent: item.note || "" }), links);
   return node;
@@ -167,7 +187,7 @@ $("removeSection").onclick = () => {
 $("addItem").onclick = () => {
   if (!sections[current]) return;
   $("itemDialog").querySelector("form").reset();
-  $("itemSource").value = isCommands(sections[current]) ? "command" : "winget";
+  $("itemSource").value = isCommands(sections[current]) ? "command" : packageSource;
   showItemFields();
   $("results").replaceChildren();
   $("itemDialog").returnValue = "";
@@ -177,7 +197,7 @@ $("addItem").onclick = () => {
 async function search() {
   $("results").textContent = "Ищу...";
   try {
-    const found = await invoke("search_winget", { query: $("query").value });
+    const found = await invoke("search_packages", { query: $("query").value });
     $("results").replaceChildren(...found.map((p) => el("button", {
       type: "button",
       textContent: `${p.name} — ${p.id} [${p.source}]`,
@@ -345,7 +365,7 @@ $("install").onclick = async () => {
   running = true;
   $("log").textContent = "";
   $("install").textContent = "Остановить";
-  $("status").textContent = "Идёт установка. Отвечайте «Да» на запросы Windows.";
+  $("status").textContent = packageSource === "flatpak" ? "Идёт установка. Если спросят пароль, введите его." : "Идёт установка. Отвечайте «Да» на запросы Windows.";
   showLog(true);
   try {
     const errors = await invoke("install", { items });
@@ -359,11 +379,27 @@ $("install").onclick = async () => {
   updateCount();
 };
 
+// В Linux свои источники установки и тексты.
+function useLinux() {
+  document.title = "Настройка Linux";
+  document.querySelector("h1").textContent = "Настройка Linux";
+  $("query").placeholder = "Поиск на Flathub: obs, gimp, zoom";
+  $("itemAsset").placeholder = "Для GitHub: окончания имён, например amd64.deb,amd64.AppImage";
+  $("itemSite").placeholder = "Сайт для ручного скачивания (https://...)";
+  $("itemCommand").placeholder = "Команда для терминала";
+  document.querySelector("[data-mode=system]").textContent = "Как в системе";
+  const options = [["flatpak", "Flatpak (Flathub)"], ["github", "GitHub (последний релиз)"], ["manual", "Только сайт (вручную)"], ["flatpak-remove", "Удалить приложение Flatpak"], ["command", "Команда (для копирования)"]];
+  $("itemSource").replaceChildren(...options.map(([value, text]) => el("option", { value, textContent: text })));
+  packageSource = "flatpak";
+}
+
 (async () => {
   await listen("log", (event) => {
     $("log").append(event.payload + "\n");
     $("log").scrollTop = $("log").scrollHeight;
   });
+  const linux = (await invoke("platform")) !== "windows";
+  if (linux) useLinux();
   settings = await invoke("load_settings");
   applySettings();
   sections = await invoke("load_list");

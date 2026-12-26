@@ -3,16 +3,24 @@
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
+#[cfg(windows)]
 use std::os::windows::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use tauri::{AppHandle, Emitter};
 
+#[cfg(windows)]
 const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+#[cfg(windows)]
 const DEFAULT_LIST: &str = include_str!("../programs.default.json");
+#[cfg(not(windows))]
+const DEFAULT_LIST: &str = include_str!("../programs.linux.json");
 /// Кладётся в экспорт, чтобы нейросеть сразу понимала формат файла.
+#[cfg(windows)]
 const AI_INSTRUCTIONS: &str = include_str!("../ai-instructions.json");
+#[cfg(not(windows))]
+const AI_INSTRUCTIONS: &str = include_str!("../ai-instructions.linux.json");
 
 static BUSY: AtomicBool = AtomicBool::new(false);
 static STOP: AtomicBool = AtomicBool::new(false);
@@ -50,9 +58,25 @@ struct Found {
 }
 
 /// Файлы лежат рядом с .exe, чтобы переносить всё на флешке.
+#[cfg(windows)]
 fn data_file(name: &str) -> Result<PathBuf, String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     Ok(exe.parent().ok_or("нет папки приложения")?.join(name))
+}
+
+/// В Linux файлы лежат рядом с AppImage (тоже можно носить на флешке),
+/// а у установленного пакета .deb или .rpm в ~/.config/winsetup.
+#[cfg(not(windows))]
+fn data_file(name: &str) -> Result<PathBuf, String> {
+    let folder = match std::env::var_os("APPIMAGE") {
+        Some(image) => PathBuf::from(image).parent().ok_or("нет папки приложения")?.to_path_buf(),
+        None => {
+            let home = std::env::var_os("HOME").ok_or("не задана домашняя папка")?;
+            PathBuf::from(home).join(".config/winsetup")
+        }
+    };
+    std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+    Ok(folder.join(name))
 }
 
 fn valid_id(source: &str, id: &str) -> bool {
@@ -64,7 +88,7 @@ fn valid_id(source: &str, id: &str) -> bool {
     match source {
         "region" => id.parse::<u32>().is_ok(),
         "github" => matches!(id.split_once('/'), Some((o, r)) if plain(o) && plain(r)),
-        "winget" | "store" | "uninstall" | "remove" => plain(id),
+        "winget" | "store" | "uninstall" | "remove" | "flatpak" | "flatpak-remove" => plain(id),
         _ => false,
     }
 }
@@ -106,7 +130,22 @@ fn open_site(url: String) -> Result<(), String> {
     if !["https://", "http://", "ms-settings:"].iter().any(|p| url.starts_with(p)) {
         return Err("Разрешены только ссылки на сайты".into());
     }
-    open::that(url).map_err(|e| e.to_string())
+    open_target(url.as_ref())
+}
+
+#[cfg(windows)]
+fn open_target(target: &std::ffi::OsStr) -> Result<(), String> {
+    open::that(target).map_err(|e| e.to_string())
+}
+
+#[cfg(not(windows))]
+fn open_target(target: &std::ffi::OsStr) -> Result<(), String> {
+    hidden("xdg-open").arg(target).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn platform() -> &'static str {
+    std::env::consts::OS
 }
 
 /// Копия на случай, если сброс или импорт нажали по ошибке: programs.backup.json.
@@ -212,14 +251,57 @@ fn import_config(window: tauri::WebviewWindow) -> Result<Option<Config>, String>
     Ok(Some(config))
 }
 
+#[cfg(not(windows))]
+fn hidden(program: &str) -> Command {
+    let mut command = Command::new(program);
+    // Библиотеки из AppImage не должны попадать в системные программы.
+    if std::env::var_os("APPIMAGE").is_some() {
+        command.env_remove("LD_LIBRARY_PATH");
+    }
+    command
+}
+
+#[cfg(windows)]
 fn hidden(program: &str) -> Command {
     let mut command = Command::new(program);
     command.creation_flags(CREATE_NO_WINDOW);
     command
 }
 
+#[cfg(not(windows))]
 #[tauri::command(async)]
-fn search_winget(query: String) -> Result<Vec<Found>, String> {
+fn search_packages(query: String) -> Result<Vec<Found>, String> {
+    let query = query.trim();
+    if query.is_empty() || query.starts_with('-') {
+        return Ok(Vec::new());
+    }
+    let out = hidden("flatpak")
+        .args(["search", "--columns=name,application", query])
+        .output()
+        .map_err(|_| NO_FLATPAK.to_string())?;
+    Ok(parse_flatpak(&String::from_utf8_lossy(&out.stdout)))
+}
+
+/// flatpak выводит колонки через табуляцию.
+#[cfg(any(not(windows), test))]
+fn parse_flatpak(text: &str) -> Vec<Found> {
+    text.lines()
+        .filter_map(|line| {
+            let (name, id) = line.split_once('\t')?;
+            let id = id.trim().to_string();
+            (id.contains('.') && valid_id("flatpak", &id)).then(|| Found {
+                name: name.trim().to_string(),
+                id,
+                source: "flatpak".to_string(),
+            })
+        })
+        .take(30)
+        .collect()
+}
+
+#[cfg(windows)]
+#[tauri::command(async)]
+fn search_packages(query: String) -> Result<Vec<Found>, String> {
     let query = query.trim();
     if query.is_empty() || query.starts_with('-') {
         return Ok(Vec::new());
@@ -232,6 +314,7 @@ fn search_winget(query: String) -> Result<Vec<Found>, String> {
 }
 
 /// Колонки таблицы берутся из строки заголовка: её слова зависят от языка Windows.
+#[cfg(any(windows, test))]
 fn parse_search(text: &str) -> Vec<Found> {
     let lines: Vec<&str> = text
         .lines()
@@ -284,9 +367,18 @@ fn run(app: &AppHandle, program: &str, args: &[&str]) -> Result<i32, String> {
         .args(args)
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        // В Linux причины отказа приходят в stderr, их тоже показываем.
+        .stderr(if cfg!(windows) { Stdio::null() } else { Stdio::piped() })
         .spawn()
         .map_err(|e| format!("не удалось запустить {program}: {e}"))?;
+    let errors = child.stderr.take().map(|err| {
+        let app = app.clone();
+        std::thread::spawn(move || {
+            for line in BufReader::new(err).lines().map_while(Result::ok) {
+                log(&app, line.trim());
+            }
+        })
+    });
     if let Some(out) = child.stdout.take() {
         for chunk in BufReader::new(out).split(b'\n').map_while(Result::ok) {
             let text = String::from_utf8_lossy(&chunk);
@@ -298,9 +390,13 @@ fn run(app: &AppHandle, program: &str, args: &[&str]) -> Result<i32, String> {
         }
     }
     let status = child.wait().map_err(|e| e.to_string())?;
+    if let Some(errors) = errors {
+        let _ = errors.join();
+    }
     Ok(status.code().unwrap_or(-1))
 }
 
+#[cfg(windows)]
 fn powershell(app: &AppHandle, script: &str) -> Result<i32, String> {
     run(app, "powershell", &["-NoProfile", "-NonInteractive", "-Command", script])
 }
@@ -329,13 +425,9 @@ fn install_from_github(app: &AppHandle, repo: &str, pattern: &str) -> Result<Str
         .map_err(|e| format!("GitHub не отвечает: {e}"))?
         .into_json()
         .map_err(|e| e.to_string())?;
-    let asset = release
-        .assets
-        .iter()
-        .find(|a| a.name.ends_with(pattern))
-        .ok_or_else(|| format!("в релизе {} нет файла {pattern}", release.tag_name))?;
-    let lower = asset.name.to_lowercase();
-    if asset.name.contains(['/', '\\']) || !(lower.ends_with(".exe") || lower.ends_with(".msi")) {
+    let asset = pick_asset(&release.assets, pattern)
+        .ok_or_else(|| format!("в релизе {} нет подходящего файла, скачайте вручную", release.tag_name))?;
+    if asset.name.contains(['/', '\\']) {
         return Err("файл релиза не является установщиком".into());
     }
     let expected = asset
@@ -345,8 +437,7 @@ fn install_from_github(app: &AppHandle, repo: &str, pattern: &str) -> Result<Str
         .ok_or("GitHub не дал контрольную сумму, скачайте вручную")?;
 
     log(app, &format!("Скачиваю {} ({})", asset.name, release.tag_name));
-    let home = std::env::var("USERPROFILE").map_err(|e| e.to_string())?;
-    let path = PathBuf::from(home).join("Downloads").join(&asset.name);
+    let path = download_path(&asset.name)?;
     let mut reader = ureq::get(&asset.browser_download_url)
         .set("User-Agent", "winsetup")
         .call()
@@ -359,11 +450,120 @@ fn install_from_github(app: &AppHandle, repo: &str, pattern: &str) -> Result<Str
         return Err("контрольная сумма не совпала, файл не сохранён".into());
     }
     std::fs::write(&path, &bytes).map_err(|e| e.to_string())?;
-    // Открываем так же, как двойной щелчок: с окном установщика и запросом UAC.
-    open::that(&path).map_err(|e| e.to_string())?;
-    Ok(format!("{}: пройдите установку в открывшемся окне", release.tag_name))
+    let done = open_installer(app, &path)?;
+    Ok(format!("{}: {done}", release.tag_name))
 }
 
+#[cfg(windows)]
+fn pick_asset<'a>(assets: &'a [Asset], pattern: &str) -> Option<&'a Asset> {
+    assets.iter().find(|a| {
+        let lower = a.name.to_lowercase();
+        a.name.ends_with(pattern) && (lower.ends_with(".exe") || lower.ends_with(".msi"))
+    })
+}
+
+#[cfg(windows)]
+fn download_path(name: &str) -> Result<PathBuf, String> {
+    let home = std::env::var("USERPROFILE").map_err(|e| e.to_string())?;
+    Ok(PathBuf::from(home).join("Downloads").join(name))
+}
+
+/// Открываем так же, как двойной щелчок: с окном установщика и запросом UAC.
+#[cfg(windows)]
+fn open_installer(_app: &AppHandle, path: &std::path::Path) -> Result<&'static str, String> {
+    open::that(path).map_err(|e| e.to_string())?;
+    Ok("пройдите установку в открывшемся окне")
+}
+
+/// Файлы, которые эта система умеет ставить, по порядку предпочтения.
+#[cfg(not(windows))]
+fn package_kinds() -> Vec<&'static str> {
+    let mut kinds = Vec::new();
+    if std::path::Path::new("/usr/bin/apt-get").exists() {
+        kinds.push(".deb");
+    }
+    if std::path::Path::new("/usr/bin/dnf").exists() {
+        kinds.push(".rpm");
+    }
+    kinds.push(".appimage");
+    kinds
+}
+
+/// pattern: окончания имён через запятую, например "amd64.deb,x86_64.rpm".
+#[cfg(not(windows))]
+fn pick_asset<'a>(assets: &'a [Asset], pattern: &str) -> Option<&'a Asset> {
+    package_kinds().iter().find_map(|kind| {
+        pattern
+            .split(',')
+            .map(str::trim)
+            .filter(|end| end.to_lowercase().ends_with(kind))
+            .find_map(|end| assets.iter().find(|a| a.name.ends_with(end)))
+    })
+}
+
+#[cfg(not(windows))]
+fn download_path(name: &str) -> Result<PathBuf, String> {
+    let home = std::env::var_os("HOME").ok_or("не задана домашняя папка")?;
+    let folder = if name.to_lowercase().ends_with(".appimage") { "Applications" } else { "Downloads" };
+    let folder = PathBuf::from(home).join(folder);
+    std::fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
+    Ok(folder.join(name))
+}
+
+/// .deb и .rpm ставит системный менеджер пакетов (pkexec спросит пароль),
+/// AppImage только делается запускаемым.
+#[cfg(not(windows))]
+fn open_installer(app: &AppHandle, path: &std::path::Path) -> Result<&'static str, String> {
+    use std::os::unix::fs::PermissionsExt;
+    let file = path.to_str().ok_or("неподходящее имя файла")?;
+    let manager = if file.ends_with(".deb") {
+        "apt-get"
+    } else if file.ends_with(".rpm") {
+        "dnf"
+    } else {
+        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o755)).map_err(|e| e.to_string())?;
+        return Ok("AppImage лежит в папке Applications");
+    };
+    match run(app, "pkexec", &[manager, "install", "-y", file])? {
+        0 => Ok("установлено"),
+        code => Err(format!("установка не удалась, код {code}")),
+    }
+}
+
+#[cfg(not(windows))]
+const NO_FLATPAK: &str = "Flatpak не установлен: поставьте его командой из раздела «Команды»";
+
+#[cfg(not(windows))]
+fn perform(app: &AppHandle, item: &Item, id: &str) -> Result<String, String> {
+    if !valid_id(&item.source, id) {
+        return Err("неверный ID".into());
+    }
+    let ok = |args: &[&str], done: &str| match run(app, "flatpak", args)? {
+        0 => Ok(done.to_string()),
+        code => Err(format!("ошибка, код {code}")),
+    };
+    let installed = || hidden("flatpak").args(["info", id]).output().map(|o| o.status.success());
+    match item.source.as_str() {
+        "flatpak" => {
+            if installed().map_err(|_| NO_FLATPAK)? {
+                return Ok("уже было установлено".into());
+            }
+            // Всё ставится для текущего пользователя, пароль администратора не нужен.
+            ok(&["remote-add", "--user", "--if-not-exists", "flathub", "https://dl.flathub.org/repo/flathub.flatpakrepo"], "")?;
+            ok(&["install", "--user", "-y", "--noninteractive", "flathub", id], "установлено")
+        }
+        "flatpak-remove" => {
+            if !installed().map_err(|_| NO_FLATPAK)? {
+                return Ok("уже отсутствует".into());
+            }
+            ok(&["uninstall", "-y", "--noninteractive", id], "удалено")
+        }
+        "github" => install_from_github(app, id, &item.asset),
+        _ => Err("этот тип работает только в Windows".into()),
+    }
+}
+
+#[cfg(windows)]
 fn perform(app: &AppHandle, item: &Item, id: &str) -> Result<String, String> {
     if !valid_id(&item.source, id) {
         return Err("неверный ID".into());
@@ -471,7 +671,7 @@ fn install(app: AppHandle, items: Vec<Item>) -> Result<usize, String> {
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
-            load_list, save_list, load_settings, save_settings, open_site, search_winget, install, stop,
+            load_list, save_list, load_settings, save_settings, open_site, platform, search_packages, install, stop,
             reset_list, export_config, import_config
         ])
         .run(tauri::generate_context!())
@@ -499,6 +699,18 @@ mod tests {
         let found = parse_search(text);
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].id, "7zip.7zip");
+    }
+
+    #[test]
+    fn linux_list_is_valid() {
+        let sections: Vec<Section> = serde_json::from_str(include_str!("../programs.linux.json")).unwrap();
+        for item in sections.iter().flat_map(|s| &s.items) {
+            if item.source != "manual" && item.source != "command" {
+                assert!(!item.ids.is_empty(), "{}", item.name);
+                assert!(item.ids.iter().all(|id| valid_id(&item.source, id)), "{}", item.name);
+            }
+        }
+        assert_eq!(parse_flatpak("VLC\torg.videolan.VLC\nNo matches found\n").len(), 1);
     }
 
     #[test]

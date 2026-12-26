@@ -1,0 +1,50 @@
+[
+  { "name": "VPN-клиенты", "items": [
+    { "name": "Prizrak Box", "source": "github", "ids": ["legiz-ru/Prizrak-Box"], "asset": "linux-amd64.deb,linux-amd64.rpm", "site": "https://github.com/legiz-ru/Prizrak-Box/releases/latest" },
+    { "name": "Clash Verge Rev", "source": "github", "ids": ["clash-verge-rev/clash-verge-rev"], "asset": "_amd64.deb,.x86_64.rpm", "site": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" },
+    { "name": "FlClash X", "source": "github", "ids": ["flclashx/FlClashX"], "asset": "linux-amd64.deb,linux-amd64.rpm,linux-amd64.AppImage", "site": "https://github.com/flclashx/FlClashX/releases/latest" }
+  ]},
+  { "name": "Браузеры", "items": [
+    { "name": "Google Chrome", "source": "flatpak", "ids": ["com.google.Chrome"], "site": "https://www.google.com/chrome/" },
+    { "name": "Яндекс Браузер", "source": "flatpak", "ids": ["ru.yandex.Browser"], "site": "https://browser.yandex.ru/" },
+    { "name": "Mozilla Firefox", "source": "flatpak", "ids": ["org.mozilla.firefox"], "site": "https://www.mozilla.org/firefox/" }
+  ]},
+  { "name": "Игры", "items": [
+    { "name": "Steam", "source": "flatpak", "ids": ["com.valvesoftware.Steam"], "site": "https://store.steampowered.com/about/" },
+    { "name": "Heroic Games Launcher", "source": "flatpak", "ids": ["com.heroicgameslauncher.hgl"], "site": "https://heroicgameslauncher.com/", "note": "Игры из Epic Games, GOG и Amazon" },
+    { "name": "Lutris", "source": "flatpak", "ids": ["net.lutris.Lutris"], "site": "https://lutris.net/", "note": "Battle.net, EA app, Ubisoft Connect, Rockstar" },
+    { "name": "Bottles", "source": "flatpak", "ids": ["com.usebottles.bottles"], "site": "https://usebottles.com/", "note": "Запуск программ Windows" }
+  ]},
+  { "name": "Программы", "items": [
+    { "name": "Telegram", "group": "Общение", "source": "flatpak", "ids": ["org.telegram.desktop"], "site": "https://desktop.telegram.org/" },
+    { "name": "ZapZap (WhatsApp)", "group": "Общение", "source": "flatpak", "ids": ["com.rtosta.zapzap"], "site": "https://rtosta.com/zapzap/", "note": "Неофициальный клиент WhatsApp" },
+    { "name": "Discord", "group": "Общение", "source": "flatpak", "ids": ["com.discordapp.Discord"], "site": "https://discord.com/download" },
+    { "name": "Spotify", "group": "Музыка и видео", "source": "flatpak", "ids": ["com.spotify.Client"], "site": "https://www.spotify.com/download/linux/" },
+    { "name": "VLC", "group": "Музыка и видео", "source": "flatpak", "ids": ["org.videolan.VLC"], "site": "https://www.videolan.org/vlc/" },
+    { "name": "AnyDesk", "group": "Удалённый доступ", "source": "flatpak", "ids": ["com.anydesk.Anydesk"], "site": "https://anydesk.com/download" },
+    { "name": "Termius", "group": "Удалённый доступ", "source": "flatpak", "ids": ["com.termius.Termius"], "site": "https://termius.com/download/linux" },
+    { "name": "Remmina", "group": "Удалённый доступ", "source": "flatpak", "ids": ["org.remmina.Remmina"], "site": "https://remmina.org/", "note": "Замена 1Remote: RDP, SSH, VNC" },
+    { "name": "AdGuard", "group": "Защита", "source": "manual", "ids": [], "site": "https://adguard.com/adguard-linux/overview.html", "note": "Ставится по инструкции с сайта" },
+    { "name": "PeaZip", "group": "Файлы и загрузки", "source": "flatpak", "ids": ["io.github.peazip.PeaZip"], "site": "https://peazip.github.io/", "note": "Архиватор вместо WinRAR" },
+    { "name": "Deluge", "group": "Файлы и загрузки", "source": "flatpak", "ids": ["org.deluge_torrent.deluge"], "site": "https://deluge-torrent.org/" },
+    { "name": "ONLYOFFICE", "group": "Офис", "source": "flatpak", "ids": ["org.onlyoffice.desktopeditors"], "site": "https://www.onlyoffice.com/download-desktop.aspx", "note": "Документы, таблицы, презентации" }
+  ]},
+  { "name": "ИИ", "items": [
+    { "name": "ChatGPT", "group": "Приложения", "source": "manual", "ids": [], "site": "https://learn.chatgpt.com/docs/linux/linux-app", "note": "Предварительная версия: .deb или .rpm" },
+    { "name": "Claude Desktop", "group": "Приложения", "source": "manual", "ids": [], "site": "https://code.claude.com/docs/en/desktop-linux", "note": "Бета для Ubuntu и Debian" },
+    { "name": "Cursor", "group": "Разработка с ИИ", "source": "manual", "ids": [], "site": "https://cursor.com/downloads" },
+    { "name": "Antigravity", "group": "Разработка с ИИ", "source": "manual", "ids": [], "site": "https://antigravity.google/download" },
+    { "name": "Trae", "group": "Разработка с ИИ", "source": "manual", "ids": [], "site": "https://www.trae.ai/download", "note": "Китайский редактор кода с ИИ, от ByteDance" },
+    { "name": "Google Gemini", "group": "Чаты в браузере", "source": "manual", "ids": [], "site": "https://gemini.google.com/", "note": "Открывается в браузере" },
+    { "name": "Perplexity", "group": "Чаты в браузере", "source": "manual", "ids": [], "site": "https://www.perplexity.ai/", "note": "Открывается в браузере" },
+    { "name": "Qwen", "group": "Чаты в браузере", "source": "manual", "ids": [], "site": "https://chat.qwen.ai/", "note": "Открывается в браузере" },
+    { "name": "Kimi", "group": "Чаты в браузере", "source": "manual", "ids": [], "site": "https://www.kimi.com/", "note": "Открывается в браузере" }
+  ]},
+  { "name": "Команды", "items": [
+    { "name": "Поставить Flatpak (Ubuntu, Debian, Mint)", "source": "command", "ids": [], "command": "sudo apt install -y flatpak", "note": "Нужен для карточек Flatpak. В Fedora и Mint он уже есть. После установки перезайдите в систему." },
+    { "name": "Поставить Flatpak (Arch, Manjaro)", "source": "command", "ids": [], "command": "sudo pacman -S --needed flatpak", "note": "Нужен для карточек Flatpak. После установки перезайдите в систему." },
+    { "name": "Codex CLI", "source": "command", "ids": [], "command": "npm install -g @openai/codex", "note": "Нужен Node.js." },
+    { "name": "Очистить временные файлы", "source": "command", "ids": [], "command": "rm -rf ~/.cache/thumbnails/*; flatpak uninstall --unused -y", "note": "Удаляет миниатюры и ненужные компоненты Flatpak." },
+    { "name": "Очистить оперативную память", "source": "command", "ids": [], "command": "sync; echo 3 | sudo tee /proc/sys/vm/drop_caches", "note": "Сбрасывает кэш ядра, на время. Спросит пароль." }
+  ]}
+]
