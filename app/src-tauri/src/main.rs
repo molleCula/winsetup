@@ -690,6 +690,11 @@ fn install(app: AppHandle, items: Vec<Item>) -> Result<usize, String> {
 }
 
 fn main() {
+    // На части видеокарт и в виртуальных машинах WebKitGTK без этого показывает пустое окно.
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("WEBKIT_DISABLE_DMABUF_RENDERER").is_none() {
+        std::env::set_var("WEBKIT_DISABLE_DMABUF_RENDERER", "1");
+    }
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
             load_list, save_list, load_settings, save_settings, open_site, platform, search_packages, install, stop,
