@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="WinSetup: две аниме-девочки и логотип" width="100%">
+<img src="docs/banner.jpg" alt="WinSetup: две аниме-девочки и логотип" width="100%">
 
 **[Русский](#-русский) · [English](#-english)**
 
@@ -102,4 +102,4 @@ app/src-tauri/programs.default.json стандартный список / defaul
 
 - Темы / themes: [Zevarix Themes](https://github.com/zevarix/themes) (MIT).
 - Значки / icons: [thesvg.org](https://thesvg.org). Логотипы принадлежат их владельцам / logos belong to their owners.
-- Девочки на баннере нарисованы специально для этого проекта / the girls on the banner were drawn for this project.
+- Девочки на баннере созданы в Gemini / the girls on the banner were generated with Gemini.
