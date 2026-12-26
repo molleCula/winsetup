@@ -1,16 +1,105 @@
-# Настройка Windows
+<div align="center">
 
-Установщик программ после переустановки Windows. Rust + Tauri.
+<img src="docs/banner.svg" alt="WinSetup: две аниме-девочки и логотип" width="100%">
 
-Как пользоваться и что лежит где, написано в [app/README.txt](app/README.txt).
+**[Русский](#-русский) · [English](#-english)**
 
-Готовый `winsetup.exe` лежит в разделе Releases: GitHub собирает его сам после каждой загрузки изменений в `app`.
+[![Сборка](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
+&nbsp;**[⬇ Скачать / Download](../../releases/latest)**
 
-Сборка на своём компьютере (нужны Rust и Visual Studio Build Tools):
+</div>
+
+---
+
+## 🌸 Русский
+
+Переустановил Windows? Отметь нужное, нажми **«Установить»** и иди пить чай. (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧
+
+<img src="docs/programs.png" alt="Раздел «Программы»" width="100%">
+
+### ✨ Что умеет
+
+- 📦 Ставит программы через **WinGet**, из **Microsoft Store** и из последних релизов **GitHub**.
+- 🧩 Все Microsoft Visual C++ и DirectX для старых игр одной галочкой.
+- 🎮 Лаунчеры, браузеры, VPN-клиенты, приложения с ИИ.
+- 🧹 Удаляет лишние встроенные приложения Windows.
+- 📋 **Команды**: копируются одним щелчком, приложение само их не запускает.
+- ➕ Свои разделы и программы добавляются прямо в окне.
+- 🎨 135 тем, светлая и тёмная. По умолчанию ASUS ROG Ally.
+- 🤖 **Экспорт** кладёт в файл инструкцию для нейросети: отдай ей файл, напиши, что изменить, и загрузи ответ кнопкой **«Импорт»**.
+
+### 🚀 Как пользоваться
+
+1. Скачай `winsetup.exe` из [Releases](../../releases/latest) и положи на флешку.
+2. Запусти его на свежей Windows.
+3. Отметь программы и нажми **«Установить»**.
+
+| Откуда | Когда |
+| --- | --- |
+| WinGet | основной источник |
+| Официальный сайт | если программы нет в WinGet; кнопка «Перейти на сайт» есть на карточках |
+| Microsoft Store | только если больше нигде нет |
+
+Рядом с `.exe` появятся `programs.json` (твой список), `settings.json` (тема) и `winsetup.log` (журнал).
+**«Вернуть стандартные»** возвращает встроенный список, а прежний сохраняет в `programs.backup.json`.
+
+> [!NOTE]
+> Нужны WinGet и WebView2, в Windows 11 они обычно уже есть. Файл не подписан сертификатом, поэтому SmartScreen может предупредить о неизвестном издателе.
+
+---
+
+## 🎀 English
+
+Fresh Windows install? Tick what you need, press **Install** and go grab some tea. (｡•̀ᴗ-)✧
+
+The interface is in Russian.
+
+<img src="docs/themes.png" alt="Theme picker" width="100%">
+
+### ✨ Features
+
+- 📦 Installs apps through **WinGet**, the **Microsoft Store** and the latest **GitHub** releases.
+- 🧩 Every Microsoft Visual C++ package, plus DirectX for older games, with one tick.
+- 🎮 Game launchers, browsers, VPN clients and AI apps.
+- 🧹 Removes built-in Windows apps you don't want.
+- 📋 **Commands**: copy with one click. The app never runs them itself.
+- ➕ Add your own sections and apps from the window.
+- 🎨 135 themes, light and dark. ASUS ROG Ally by default.
+- 🤖 **Export** includes instructions for an AI assistant: hand it the file, say what to change, then load the answer with **Import**.
+
+<img src="docs/commands.png" alt="Commands section" width="100%">
+
+### 🚀 How to use
+
+1. Download `winsetup.exe` from [Releases](../../releases/latest) and put it on a USB stick.
+2. Run it on the fresh Windows.
+3. Tick the apps and press **«Установить»** (Install).
+
+WinGet and WebView2 are required; Windows 11 usually has both. The file is not code-signed, so SmartScreen may warn about an unknown publisher.
+
+---
+
+## 🛠 Сборка / Build
+
+GitHub сам тестирует и собирает `.exe` после каждого изменения в `app/`.
+GitHub tests and builds the `.exe` after every change in `app/`.
+
+Локально / locally (Rust + Visual Studio Build Tools):
 
 ```powershell
 cd app\src-tauri
+cargo test --release
 cargo build --release
 ```
 
-Готовый файл: `app\src-tauri\target\release\winsetup.exe`.
+```
+app/ui/                             интерфейс / UI
+app/src-tauri/src/main.rs           логика / backend
+app/src-tauri/programs.default.json стандартный список / default list
+```
+
+## 💜 Благодарности / Credits
+
+- Темы / themes: [Zevarix Themes](https://github.com/zevarix/themes) (MIT).
+- Значки / icons: [thesvg.org](https://thesvg.org). Логотипы принадлежат их владельцам / logos belong to their owners.
+- Девочки на баннере нарисованы специально для этого проекта / the girls on the banner were drawn for this project.

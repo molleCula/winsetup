@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241b4b"/><stop offset=".55" stop-color="#4b2a6e"/><stop offset="1" stop-color="#14365c"/></linearGradient><clipPath id="c"><rect width="1200" height="400" rx="28"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect width="1200" height="400" fill="url(#g)"/>
+<circle cx="190" cy="220" r="170" fill="#fff" opacity=".07"/><circle cx="1010" cy="220" r="170" fill="#fff" opacity=".07"/>
+<path transform='translate(330,62) scale(1.3)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(874,54) scale(1)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(352,318) scale(0.8)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(856,306) scale(1.2)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(46,60) scale(0.9)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(1150,330) scale(1)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/><path transform='translate(600,44) scale(0.7)' d='M0-18Q3-3 18 0 3 3 0 18-3 3-18 0-3-3 0-18Z' fill='#ffe66d'/>
+<g transform="translate(190,252)">
+  <path d="M-70-50C-150-40-150 40-128 118-112 90-96 92-86 100-104 52-98 8-66-10ZM70-50C150-40 150 40 128 118 112 90 96 92 86 100 104 52 98 8 66-10Z" fill="#ff8ec7"/>
+  <path d="M-92 6C-104-78-52-118 0-118S104-78 92 6C90 50 104 86 112 112 82 112 70 100 62 82L-62 82C-70 100-82 112-112 112-104 86-90 50-92 6Z" fill="#d9609f"/>
+  <path d="M-58 150C-52 92-34 72 0 72S52 92 58 150Z" fill="#2f2a5a"/>
+  <path d="M-22 74L0 96 22 74 12 68H-12Z" fill="#fff"/>
+  <path d="M0 90l-16 12 4-18zM0 90l16 12-4-18z" fill="#ff4d6d"/><circle cx="0" cy="90" r="5" fill="#c9184a"/>
+  <path d="M-70-18C-70-70-38-88 0-88S70-70 70-18C70 36 34 68 0 68S-70 36-70-18Z" fill="#ffe3d0"/>
+  <ellipse cx="-31" cy="4" rx="17" ry="22" fill="#2b2140"/><ellipse cx="31" cy="4" rx="17" ry="22" fill="#2b2140"/>
+  <ellipse cx="-31" cy="9" rx="13" ry="15" fill="#7b5cff"/><ellipse cx="31" cy="9" rx="13" ry="15" fill="#7b5cff"/>
+  <ellipse cx="-31" cy="8" rx="6" ry="9" fill="#2b2140"/><ellipse cx="31" cy="8" rx="6" ry="9" fill="#2b2140"/>
+  <circle cx="-37" cy="-6" r="7" fill="#fff"/><circle cx="25" cy="-6" r="7" fill="#fff"/><circle cx="-24" cy="18" r="3.5" fill="#fff"/><circle cx="38" cy="18" r="3.5" fill="#fff"/>
+  <path d="M-52-14Q-32-28-12-15M12-15Q32-28 52-14" fill="none" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-47" cy="31" rx="13" ry="6" fill="#ff8fab" opacity=".6"/><ellipse cx="47" cy="31" rx="13" ry="6" fill="#ff8fab" opacity=".6"/>
+  <path d="M-11 38Q0 55 11 38Z" fill="#a4243b"/>
+  <path d="M-76 2C-88-70-46-104 0-104S88-70 76 2C70-14 62-30 58-46 52-30 42-24 32-20 36-32 36-42 34-50 20-32-2-24-24-22-14-32-10-42-9-50-22-34-42-28-55-28-58-40-57-46-56-50-66-32-70-14-76 2Z" fill="#ff8ec7"/>
+  <path d="M-74-16C-86 24-78 58-66 76-62 52-66 28-60-4ZM74-16C86 24 78 58 66 76 62 52 66 28 60-4Z" fill="#ff8ec7"/>
+  <path d="M-44-82Q-14-98 24-90" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  <path d="M-78-66L-72-136-22-100Z" fill="#ff8ec7"/><path d="M-66-80L-64-117-38-97Z" fill="#ffd6e8"/><path d="M78-66L72-136 22-100Z" fill="#ff8ec7"/><path d="M66-80L64-117 38-97Z" fill="#ffd6e8"/>
+</g>
+<g transform="translate(1010,252)">
+  
+  <path d="M-92 6C-104-78-52-118 0-118S104-78 92 6C90 50 104 86 112 112 82 112 70 100 62 82L-62 82C-70 100-82 112-112 112-104 86-90 50-92 6Z" fill="#2f93c4"/>
+  <path d="M-58 150C-52 92-34 72 0 72S52 92 58 150Z" fill="#3a2352"/>
+  <path d="M-22 74L0 96 22 74 12 68H-12Z" fill="#fff"/>
+  <path d="M0 90l-16 12 4-18zM0 90l16 12-4-18z" fill="#ff4d6d"/><circle cx="0" cy="90" r="5" fill="#c9184a"/>
+  <path d="M-70-18C-70-70-38-88 0-88S70-70 70-18C70 36 34 68 0 68S-70 36-70-18Z" fill="#ffe3d0"/>
+  <ellipse cx="-31" cy="4" rx="17" ry="22" fill="#2b2140"/><ellipse cx="31" cy="4" rx="17" ry="22" fill="#2b2140"/>
+  <ellipse cx="-31" cy="9" rx="13" ry="15" fill="#ff9f1c"/><ellipse cx="31" cy="9" rx="13" ry="15" fill="#ff9f1c"/>
+  <ellipse cx="-31" cy="8" rx="6" ry="9" fill="#2b2140"/><ellipse cx="31" cy="8" rx="6" ry="9" fill="#2b2140"/>
+  <circle cx="-37" cy="-6" r="7" fill="#fff"/><circle cx="25" cy="-6" r="7" fill="#fff"/><circle cx="-24" cy="18" r="3.5" fill="#fff"/><circle cx="38" cy="18" r="3.5" fill="#fff"/>
+  <path d="M-52-14Q-32-28-12-15M12-15Q32-28 52-14" fill="none" stroke="#2b2140" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="-47" cy="31" rx="13" ry="6" fill="#ff8fab" opacity=".6"/><ellipse cx="47" cy="31" rx="13" ry="6" fill="#ff8fab" opacity=".6"/>
+  <path d="M-11 38Q0 55 11 38Z" fill="#a4243b"/>
+  <path d="M-76 2C-88-70-46-104 0-104S88-70 76 2C70-14 62-30 58-46 52-30 42-24 32-20 36-32 36-42 34-50 20-32-2-24-24-22-14-32-10-42-9-50-22-34-42-28-55-28-58-40-57-46-56-50-66-32-70-14-76 2Z" fill="#5fd4f4"/>
+  <path d="M-74-16C-86 24-78 58-66 76-62 52-66 28-60-4ZM74-16C86 24 78 58 66 76 62 52 66 28 60-4Z" fill="#5fd4f4"/>
+  <path d="M-44-82Q-14-98 24-90" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/>
+  <path d="M-78-20C-92-132 92-132 78-20" fill="none" stroke="#1d1b2f" stroke-width="12"/><rect x="-96" y="-34" width="30" height="56" rx="14" fill="#1d1b2f"/><rect x="66" y="-34" width="30" height="56" rx="14" fill="#1d1b2f"/><rect x="-88" y="-22" width="8" height="32" rx="4" fill="#4de1ff"/><rect x="80" y="-22" width="8" height="32" rx="4" fill="#4de1ff"/>
+</g>
+<g fill="#fff" font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+<g transform="translate(562,84)"><path d="M0 0h34v34H0zM40 0h34v34H40zM0 40h34v34H0zM40 40h34v34H40z" fill="#4de1ff"/></g>
+<text x="600" y="232" font-size="68" font-weight="700">WinSetup</text>
+<text x="600" y="276" font-size="25">&#1053;&#1072;&#1089;&#1090;&#1088;&#1086;&#1081;&#1082;&#1072; Windows &#1079;&#1072; &#1087;&#1072;&#1088;&#1091; &#1082;&#1083;&#1080;&#1082;&#1086;&#1074;</text>
+<text x="600" y="310" font-size="20" opacity=".75">set up a fresh Windows in a few clicks</text>
+</g>
+</g>
+</svg>
