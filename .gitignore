@@ -1,0 +1,12 @@
+app/src-tauri/target/
+app/src-tauri/gen/
+app/dist/
+*.log
+*.backup.json
+
+# старый проект и черновик на PowerShell остаются только на компьютере
+/старый код.txt
+/setup.ps1
+/programs.txt
+/Start.cmd
+/README.txt

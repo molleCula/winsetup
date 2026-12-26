@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Настройка Windows</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside>
+    <h1>Настройка Windows</h1>
+    <nav id="sections"></nav>
+    <div class="tools">
+      <button id="addSection">+ Раздел</button>
+      <button id="openSettings">Оформление</button>
+      <button id="reset">Вернуть стандартные</button>
+      <div class="row"><button id="export" title="Сохранить список и оформление в файл">Экспорт</button><button id="import" title="Загрузить из файла">Импорт</button></div>
+    </div>
+  </aside>
+  <main>
+    <header>
+      <h2 id="title"></h2>
+      <button id="removeSection" class="trash" title="Удалить раздел" aria-label="Удалить раздел"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>
+      <input id="filter" type="search" placeholder="Поиск по всем разделам">
+      <button id="all">Отметить все</button>
+      <button id="addItem">+ Программа</button>
+    </header>
+    <div id="cards"></div>
+    <pre id="log" hidden></pre>
+    <footer>
+      <span id="status">Нажимая «Установить», вы принимаете лицензии выбранных программ.</span>
+      <button id="back" hidden>Назад</button>
+      <button id="install" class="primary">Установить (0)</button>
+    </footer>
+  </main>
+
+  <dialog id="sectionDialog">
+    <form method="dialog">
+      <h3>Новый раздел</h3>
+      <input id="sectionName" placeholder="Название" required>
+      <menu><button value="cancel" formnovalidate>Отмена</button><button value="ok" class="primary">Добавить</button></menu>
+    </form>
+  </dialog>
+
+  <dialog id="itemDialog">
+    <form method="dialog">
+      <h3 id="itemTitle">Новая программа</h3>
+      <div class="row"><input id="query" placeholder="Поиск в WinGet: obs, zoom, 7zip"><button type="button" id="search">Найти</button></div>
+      <div id="results"></div>
+      <input id="itemName" placeholder="Название" required>
+      <input id="itemGroup" placeholder="Подраздел (необязательно)">
+      <select id="itemSource">
+        <option value="winget">WinGet</option>
+        <option value="github">GitHub (последний релиз)</option>
+        <option value="manual">Только сайт (вручную)</option>
+        <option value="store">Microsoft Store</option>
+        <option value="uninstall">Удалить программу</option>
+        <option value="remove">Удалить приложение Windows</option>
+        <option value="command">Команда (для копирования)</option>
+      </select>
+      <textarea id="itemCommand" rows="4" placeholder="Команда, например для PowerShell" hidden></textarea>
+      <input id="itemId" placeholder="ID пакета или владелец/репозиторий">
+      <input id="itemAsset" placeholder="Для GitHub: конец имени файла, например setup.exe">
+      <input id="itemSite" placeholder="Сайт для ручного скачивания (https://...)">
+      <menu><button value="cancel" formnovalidate>Отмена</button><button value="ok" class="primary">Добавить</button></menu>
+    </form>
+  </dialog>
+
+
+  <dialog id="settingsDialog">
+    <form method="dialog">
+      <h3>Оформление</h3>
+      <div class="modes" id="modes">
+        <button type="button" data-mode="system">Как в Windows</button>
+        <button type="button" data-mode="light">Светлая</button>
+        <button type="button" data-mode="dark">Тёмная</button>
+      </div>
+      <input id="themeFilter" type="search" placeholder="Поиск темы: sega, ocean, c64">
+      <div id="themes"></div>
+      <small>Палитры: Zevarix Themes (лицензия MIT)</small>
+      <menu><button class="primary" autofocus>Готово</button></menu>
+    </form>
+  </dialog>
+  <script src="themes.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

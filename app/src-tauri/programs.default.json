@@ -1,0 +1,77 @@
+[
+  { "name": "Компоненты", "items": [
+    { "name": "Microsoft Visual C++ (все версии)", "source": "winget", "ids": ["Microsoft.VCRedist.2005.x86","Microsoft.VCRedist.2005.x64","Microsoft.VCRedist.2008.x86","Microsoft.VCRedist.2008.x64","Microsoft.VCRedist.2010.x86","Microsoft.VCRedist.2010.x64","Microsoft.VCRedist.2012.x86","Microsoft.VCRedist.2012.x64","Microsoft.VCRedist.2013.x86","Microsoft.VCRedist.2013.x64","Microsoft.VCRedist.2015+.x86","Microsoft.VCRedist.2015+.x64"], "site": "https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist", "note": "2005–2022, x86 и x64 одной галочкой" },
+    { "name": "DirectX для старых игр (9–11)", "source": "winget", "ids": ["Microsoft.DirectX"], "site": "https://www.microsoft.com/download/details.aspx?id=8109", "note": "Старые библиотеки. Новый DirectX 12 уже есть в Windows и обновляется сам" },
+    { "name": "Регион: США", "source": "region", "ids": ["244"], "note": "Только меняет регион Windows, чтобы в Microsoft Store было больше приложений. В некоторых играх через Xbox может смениться озвучка" }
+  ]},
+  { "name": "Удаление Windows", "items": [
+    { "name": "Значок Office / Microsoft 365", "source": "remove", "ids": ["Microsoft.MicrosoftOfficeHub"] },
+    { "name": "Пробный Office (удалить вручную)", "source": "manual", "ids": [], "site": "ms-settings:appsfeatures", "note": "Откроется список приложений" },
+    { "name": "Teams", "source": "remove", "ids": ["MSTeams","MicrosoftTeams"] },
+    { "name": "Copilot", "source": "remove", "ids": ["Microsoft.Copilot"] },
+    { "name": "To Do", "source": "remove", "ids": ["Microsoft.Todos"] },
+    { "name": "Новости", "source": "remove", "ids": ["Microsoft.BingNews"] },
+    { "name": "Solitaire Collection", "source": "remove", "ids": ["Microsoft.MicrosoftSolitaireCollection"] },
+    { "name": "Clipchamp", "source": "remove", "ids": ["Clipchamp.Clipchamp"] },
+    { "name": "Dev Home", "source": "remove", "ids": ["Microsoft.Windows.DevHome"] },
+    { "name": "Советы", "source": "remove", "ids": ["Microsoft.Getstarted"] },
+    { "name": "Получить помощь", "source": "remove", "ids": ["Microsoft.GetHelp"] },
+    { "name": "Центр отзывов", "source": "remove", "ids": ["Microsoft.WindowsFeedbackHub"] },
+    { "name": "Погода", "source": "remove", "ids": ["Microsoft.BingWeather"] },
+    { "name": "Карты", "source": "remove", "ids": ["Microsoft.WindowsMaps"] },
+    { "name": "OneDrive", "source": "uninstall", "ids": ["Microsoft.OneDrive"] }
+  ]},
+  { "name": "VPN-клиенты", "items": [
+    { "name": "Prizrak Box", "source": "github", "ids": ["legiz-ru/Prizrak-Box"], "asset": "windows-amd64.msi", "site": "https://github.com/legiz-ru/Prizrak-Box/releases/latest" },
+    { "name": "Clash Verge Rev", "source": "winget", "ids": ["ClashVergeRev.ClashVergeRev"], "site": "https://github.com/clash-verge-rev/clash-verge-rev/releases/latest" },
+    { "name": "FlClash X", "source": "github", "ids": ["pluralplay/FlClashX"], "asset": "FlClashX-windows-amd64-setup.exe", "site": "https://github.com/pluralplay/FlClashX/releases/latest" },
+    { "name": "WireGuard", "source": "winget", "ids": ["WireGuard.WireGuard"], "site": "https://www.wireguard.com/install/" }
+  ]},
+  { "name": "Браузеры", "items": [
+    { "name": "Google Chrome", "source": "winget", "ids": ["Google.Chrome"], "site": "https://www.google.com/chrome/" },
+    { "name": "Яндекс Браузер", "source": "winget", "ids": ["Yandex.Browser"], "site": "https://browser.yandex.ru/" },
+    { "name": "Mozilla Firefox", "source": "winget", "ids": ["Mozilla.Firefox"], "site": "https://www.mozilla.org/firefox/new/" }
+  ]},
+  { "name": "Лаунчеры", "items": [
+    { "name": "Steam", "source": "winget", "ids": ["Valve.Steam"], "site": "https://store.steampowered.com/about/" },
+    { "name": "Epic Games Launcher", "source": "winget", "ids": ["EpicGames.EpicGamesLauncher"], "site": "https://store.epicgames.com/download" },
+    { "name": "Battle.net", "source": "winget", "ids": ["Blizzard.BattleNet"], "site": "https://download.battle.net/desktop", "note": "Diablo, Overwatch, World of Warcraft, Call of Duty. Откроется окно установки" },
+    { "name": "EA app", "source": "winget", "ids": ["ElectronicArts.EADesktop"], "site": "https://www.ea.com/ea-app", "note": "EA FC, Battlefield, The Sims" },
+    { "name": "Ubisoft Connect", "source": "winget", "ids": ["Ubisoft.Connect"], "site": "https://www.ubisoft.com/ubisoft-connect", "note": "Assassin's Creed, Far Cry, Rainbow Six" },
+    { "name": "Rockstar Games Launcher", "source": "winget", "ids": ["RockstarGames.Launcher"], "site": "https://socialclub.rockstargames.com/rockstar-games-launcher", "note": "GTA и Red Dead" }
+  ]},
+  { "name": "Программы", "items": [
+    { "name": "Telegram", "group": "Общение", "source": "winget", "ids": ["Telegram.TelegramDesktop"], "site": "https://desktop.telegram.org/" },
+    { "name": "WhatsApp", "group": "Общение", "source": "store", "ids": ["9NKSQGP7F2NH"], "site": "https://www.whatsapp.com/download" },
+    { "name": "Discord", "group": "Общение", "source": "winget", "ids": ["Discord.Discord"], "site": "https://discord.com/download" },
+    { "name": "Spotify", "group": "Музыка и видео", "source": "winget", "ids": ["Spotify.Spotify"], "site": "https://www.spotify.com/download/windows/" },
+    { "name": "VLC", "group": "Музыка и видео", "source": "winget", "ids": ["VideoLAN.VLC"], "site": "https://www.videolan.org/vlc/" },
+    { "name": "AnyDesk", "group": "Удалённый доступ", "source": "winget", "ids": ["AnyDesk.AnyDesk"], "site": "https://anydesk.com/download" },
+    { "name": "Termius", "group": "Удалённый доступ", "source": "winget", "ids": ["Termius.Termius"], "site": "https://termius.com/download/windows" },
+    { "name": "1Remote", "group": "Удалённый доступ", "source": "store", "ids": ["9PNMNF92JNFP"], "site": "https://github.com/1Remote/1Remote/releases/latest" },
+    { "name": "Kaspersky Plus", "group": "Защита", "source": "manual", "ids": [], "site": "https://www.kaspersky.ru/downloads/plus", "note": "Скачать и активировать вручную" },
+    { "name": "AdGuard", "group": "Защита", "source": "winget", "ids": ["AdGuard.AdGuard"], "site": "https://adguard.com/adguard-windows/overview.html" },
+    { "name": "WinRAR", "group": "Файлы и загрузки", "source": "winget", "ids": ["RARLab.WinRAR"], "site": "https://www.win-rar.com/download.html", "note": "Пробная версия" },
+    { "name": "Deluge", "group": "Файлы и загрузки", "source": "winget", "ids": ["DelugeTeam.Deluge"], "site": "https://deluge-torrent.org/" },
+    { "name": "Office Home & Business 2024", "group": "Офис и драйверы", "source": "manual", "ids": [], "site": "https://officecdn.microsoft.com/db/492350f6-3a01-4f97-b9c0-c7c6ddf67d60/media/ru-ru/HomeBusiness2024Retail.img", "note": "Скачается образ, откройте его и запустите Setup" },
+    { "name": "NVIDIA App", "group": "Офис и драйверы", "source": "manual", "ids": [], "site": "https://www.nvidia.com/en-us/software/nvidia-app/", "note": "Только для видеокарт NVIDIA" }
+  ]},
+  { "name": "ИИ", "items": [
+    { "name": "ChatGPT", "group": "Чаты и ассистенты", "source": "winget", "ids": ["OpenAI.ChatGPT"], "site": "https://chatgpt.com/download", "note": "Внутри есть и Codex" },
+    { "name": "Google Gemini", "group": "Чаты и ассистенты", "source": "winget", "ids": ["Google.GeminiDesktop"], "site": "https://gemini.google/desktop/" },
+    { "name": "Perplexity", "group": "Чаты и ассистенты", "source": "store", "ids": ["9P9XG917PWCJ"], "site": "https://www.perplexity.ai/" },
+    { "name": "Qwen", "group": "Чаты и ассистенты", "source": "winget", "ids": ["Alibaba.Qwen"], "site": "https://qwen.ai/download", "note": "Китайский, от Alibaba" },
+    { "name": "Kimi", "group": "Чаты и ассистенты", "source": "winget", "ids": ["MoonshotAI.Kimi"], "site": "https://www.kimi.com/en/products/download", "note": "Китайский, от Moonshot" },
+    { "name": "Claude Desktop", "group": "Разработка с ИИ", "source": "winget", "ids": ["Anthropic.Claude"], "site": "https://claude.ai/download", "note": "Чат и Claude Code в одном приложении" },
+    { "name": "Cursor", "group": "Разработка с ИИ", "source": "winget", "ids": ["Anysphere.Cursor"], "site": "https://cursor.com/", "note": "Редактор кода с ИИ" },
+    { "name": "Antigravity", "group": "Разработка с ИИ", "source": "winget", "ids": ["Google.Antigravity"], "site": "https://antigravity.google/", "note": "Управление агентами, без редактора" },
+    { "name": "Antigravity IDE", "group": "Разработка с ИИ", "source": "winget", "ids": ["Google.AntigravityIDE"], "site": "https://antigravity.google/product/antigravity-ide/", "note": "Редактор кода с агентами" },
+    { "name": "Codex CLI", "group": "Разработка с ИИ", "source": "winget", "ids": ["OpenAI.Codex"], "site": "https://github.com/openai/codex/releases/latest", "note": "Работает в терминале" },
+    { "name": "DeepSeek Harness", "group": "Разработка с ИИ", "source": "winget", "ids": ["DeepSeek.DeepSeekHarness"], "site": "https://www.deepseek.com/en/harness/", "note": "Китайский агент для кода и документов, предварительная версия" },
+    { "name": "Trae", "group": "Разработка с ИИ", "source": "winget", "ids": ["ByteDance.Trae"], "site": "https://www.trae.ai/", "note": "Китайский редактор кода с ИИ, от ByteDance" }
+  ]},
+  { "name": "Команды", "items": [
+    { "name": "Очистить временные файлы", "source": "command", "ids": [], "command": "Remove-Item \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue", "note": "Освобождает место на диске. Вставьте в PowerShell и нажмите Enter. Файлы, занятые программами, пропускаются." },
+    { "name": "Очистить оперативную память", "source": "command", "ids": [], "command": "if (-not (\"Mem\" -as [type])) { Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class Mem { [DllImport(\"psapi.dll\")] public static extern bool EmptyWorkingSet(IntPtr hwProc); }' }; Get-Process | ForEach-Object { try { [Mem]::EmptyWorkingSet($_.Handle) | Out-Null } catch {} }", "note": "Освобождает оперативную память запущенных программ, на время. Вставьте в PowerShell и нажмите Enter. От имени администратора захватит больше процессов." }
+  ]}
+]
