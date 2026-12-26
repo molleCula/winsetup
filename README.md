@@ -23,6 +23,7 @@
 - 🧩 Все Microsoft Visual C++ и DirectX для старых игр одной галочкой.
 - 🎮 Лаунчеры, браузеры, VPN-клиенты, приложения с ИИ.
 - 🧹 Удаляет лишние встроенные приложения Windows.
+- ☁️ Удаляет OneDrive и переносит файлы обратно на рабочий стол, в Документы и Изображения.
 - 📋 **Команды**: копируются одним щелчком, приложение само их не запускает.
 - ➕ Свои разделы и программы добавляются прямо в окне.
 - 🎨 135 тем, светлая и тёмная. По умолчанию ASUS ROG Ally.
@@ -48,6 +49,23 @@
 
 ---
 
+### 🐧 Linux
+
+<img src="docs/linux.png" alt="Версия для Linux" width="100%">
+
+Возьми из [Releases](../../releases/latest) файл `AppImage` (подходит почти любому дистрибутиву), `.deb` или `.rpm`.
+
+```bash
+chmod +x WinSetup_*.AppImage
+./WinSetup_*.AppImage
+```
+
+- Программы ставятся через **Flatpak** с Flathub. Если его нет, команда установки есть в разделе **«Команды»**.
+- VPN-клиенты берутся из релизов GitHub: `.deb`, `.rpm` или AppImage.
+- У AppImage список лежит рядом с файлом, у `.deb` и `.rpm` в `~/.config/winsetup`.
+
+---
+
 ## 🎀 English
 
 Fresh Windows install? Tick what you need, press **Install** and go grab some tea. (｡•̀ᴗ-)✧
@@ -62,6 +80,7 @@ The interface is in Russian.
 - 🧩 Every Microsoft Visual C++ package, plus DirectX for older games, with one tick.
 - 🎮 Game launchers, browsers, VPN clients and AI apps.
 - 🧹 Removes built-in Windows apps you don't want.
+- ☁️ Removes OneDrive and moves your files back to Desktop, Documents and Pictures.
 - 📋 **Commands**: copy with one click. The app never runs them itself.
 - ➕ Add your own sections and apps from the window.
 - 🎨 135 themes, light and dark. ASUS ROG Ally by default.
@@ -76,6 +95,12 @@ The interface is in Russian.
 3. Tick the apps and press **«Установить»** (Install).
 
 WinGet and WebView2 are required; Windows 11 usually has both. The file is not code-signed, so SmartScreen may warn about an unknown publisher.
+
+---
+
+### 🐧 Linux
+
+Grab the `AppImage`, `.deb` or `.rpm` from [Releases](../../releases/latest). Apps are installed with **Flatpak** from Flathub, VPN clients from GitHub releases. You can add your own apps, sections and commands just like on Windows.
 
 ---
 
