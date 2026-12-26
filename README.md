@@ -4,8 +4,7 @@
 
 **[Русский](#-русский) · [English](#-english)**
 
-[![Сборка](../../actions/workflows/build.yml/badge.svg)](../../actions/workflows/build.yml)
-&nbsp;**[⬇ Скачать / Download](../../releases/latest)**
+**[⬇ Скачать / Download](../../releases/latest)**
 
 </div>
 
